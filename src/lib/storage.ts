@@ -25,10 +25,7 @@ const LOCAL_UPLOAD_DIR = path.join(process.cwd(), ".local-uploads");
 const BLOB_PREFIX = "images/";
 
 export function getStorageMode(): "vercel-blob" | "local" | "unconfigured-vercel" {
-  if (
-    process.env.BLOB_READ_WRITE_TOKEN ||
-    (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN)
-  ) {
+  if (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) {
     return "vercel-blob";
   }
   if (process.env.VERCEL) {
